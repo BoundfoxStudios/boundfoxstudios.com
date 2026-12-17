@@ -69,3 +69,5 @@ ErrorDocument 404 /404/index.html
 <FilesMatch "^\.ht">
   Require all denied
 </FilesMatch>
+
+RedirectMatch 302 ^/(robo-kitchen|mini-skate)/?$ /en/$1/
