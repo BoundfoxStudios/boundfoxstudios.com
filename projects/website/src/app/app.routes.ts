@@ -62,6 +62,30 @@ export const routes: Routes = [
       description: $localize`:@@seo.privacy-policy.description:Datenschutzerklärung von Boundfox Studios: welche Daten unsere Websites, Spiele und Apps verarbeiten, von der Werbung in Geodart bis zur cookielosen Reichweitenmessung mit Matomo.`,
     }),
   },
+  // English-only pitch pages: finalize-dist removes the German copies and redirects to /en/.
+  {
+    path: 'robo-kitchen',
+    loadComponent: () =>
+      import('./pages/robo-kitchen/robo-kitchen').then(module => module.RoboKitchen),
+    data: seo({
+      title: 'Robo Kitchen – Boundfox Studios',
+      description:
+        'Robo Kitchen is a cozy restaurant sim for PC: you build the restaurant and program the robots that do all the work in it. A pitch build is playable on Steam.',
+      image: '/og/robo-kitchen.jpg',
+      noIndex: true,
+    }),
+  },
+  {
+    path: 'mini-skate',
+    loadComponent: () => import('./pages/mini-skate/mini-skate').then(module => module.MiniSkate),
+    data: seo({
+      title: 'Mini Skate – Boundfox Studios',
+      description:
+        'Mini Skate is a short arcade skateboarding game for Steam, iOS and Android: three-minute runs, five goals per level and a live event in six of its twelve levels.',
+      image: '/og/mini-skate.jpg',
+      noIndex: true,
+    }),
+  },
   {
     path: '404',
     loadComponent: () => import('./pages/not-found/not-found').then(module => module.NotFound),

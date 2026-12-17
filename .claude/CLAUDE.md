@@ -134,3 +134,11 @@ conventions. In short: no comments that paraphrase code, no abbreviations in ide
 English code and commits, German only in translatable strings. Exception: the legal prose and
 `bfs-tracking-opt-out` are German without i18n on purpose and appear under `/en/` inside the
 `lang="de"` wrapper.
+
+`/robo-kitchen` and `/mini-skate` are English-only pitch pages for the Unity Fellowship, linked from
+the pitch decks and from nowhere on the site. Their copy has no i18n markers and they are `noIndex`.
+`tools/seo/finalize-dist.mjs` deletes the German build's copies, so `npm run preview` answers 404 at
+the German URLs, and appends a temporary (302) root `.htaccess` redirect to `/en/…`, because German
+versions are planned and browsers would cache a 301 for good. Matomo counts their views as 404 pages
+because its 404 detection keys on `noIndex`; that is accepted. Their images were converted once from
+masters that are deliberately not in the repo, so there is no generator script for them.

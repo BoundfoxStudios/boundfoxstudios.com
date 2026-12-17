@@ -1,0 +1,301 @@
+<section class="mx-auto max-w-6xl px-6 pt-16 pb-2">
+  <div class="grid items-center gap-10 lg:grid-cols-2">
+    <div>
+      <bfs-section-head
+        variant="page"
+        kicker="Game in development"
+        heading="Mini Skate"
+        lead="A short arcade skateboarding game for in between."
+      />
+      <p class="mt-4 max-w-[560px] text-base leading-relaxed text-pretty text-neutral-700">
+        One run fits a short break on the phone, whether you are waiting for the bus or sitting
+        through a TV ad break. With a gamepad at home, you play several in a row.
+      </p>
+      <p class="mt-4 text-sm text-neutral-600">
+        Steam (Windows, macOS, Linux) · iOS · Android · Pitch build playable now
+      </p>
+    </div>
+    <figure class="relative m-0">
+      <!-- eslint-disable @angular-eslint/template/prefer-ngsrc -- pre-sized static files, no image service for the directive's loader -->
+      <img
+        class="h-auto w-full rounded-xl shadow-md"
+        src="images/mini-skate/key-art-1600x918.webp"
+        srcset="
+          images/mini-skate/key-art-800x459.webp   800w,
+          images/mini-skate/key-art-1600x918.webp 1600w
+        "
+        sizes="(min-width: 1024px) 532px, calc(100vw - 48px)"
+        width="1600"
+        height="918"
+        decoding="async"
+        loading="eager"
+        fetchpriority="high"
+        alt="Key art: a girl grinds a blue rail in a shower of sparks while a skater with cap and sunglasses airs off a quarter pipe."
+      />
+      <img
+        class="absolute bottom-[4%] left-[3%] h-auto w-[32%]"
+        src="images/mini-skate/logo.svg"
+        width="532"
+        height="483"
+        decoding="async"
+        loading="eager"
+        alt=""
+        aria-hidden="true"
+      />
+      <!-- eslint-enable @angular-eslint/template/prefer-ngsrc -->
+    </figure>
+  </div>
+</section>
+
+<section class="mx-auto max-w-6xl px-6 pt-12 pb-4">
+  <bfs-section-head
+    [bottomMargin]="24"
+    size="display-sm"
+    heading="Arcade skating in three-minute runs"
+  />
+  <div class="grid items-center gap-10 lg:grid-cols-2">
+    <div>
+      <p class="mb-4 text-base leading-relaxed text-pretty text-neutral-700">
+        You pick a level and have three minutes to complete up to five goals, such as a high score,
+        a long combo, collectibles or a certain trick. In some levels something happens during the
+        run. In <span translate="no">Timber Yard</span>, for example, a train loaded with logs
+        drives through, and you can grind on it. If you manage that in time, you get bonus points
+        and 30 extra seconds.
+      </p>
+      <bfs-arrow-link
+        [newTab]="true"
+        href="https://www.youtube.com/watch?v=KWAtSvdVLgI"
+        >Watch the gameplay video on YouTube</bfs-arrow-link
+      >
+    </div>
+    <!-- eslint-disable @angular-eslint/template/prefer-ngsrc -- pre-sized static files, no image service for the directive's loader -->
+    <img
+      class="h-auto w-full rounded-xl shadow-md"
+      src="images/mini-skate/gameplay-1600x900.webp"
+      srcset="
+        images/mini-skate/gameplay-800x450.webp   800w,
+        images/mini-skate/gameplay-1600x900.webp 1600w
+      "
+      sizes="(min-width: 1024px) 532px, calc(100vw - 48px)"
+      width="1600"
+      height="900"
+      decoding="async"
+      loading="lazy"
+      alt="Timber Yard: the skater grinds the logs on a passing train while the HUD shows score, timer and a three-trick combo."
+    />
+    <!-- eslint-enable @angular-eslint/template/prefer-ngsrc -->
+  </div>
+</section>
+
+<section class="mx-auto max-w-6xl px-6 pt-12 pb-4">
+  <bfs-section-head
+    [bottomMargin]="24"
+    size="display-sm"
+    heading="What makes Mini Skate different"
+  />
+  <div class="grid gap-6 md:grid-cols-3">
+    @for (highlight of highlights; track highlight.title) {
+      <article class="rounded-xl border border-neutral-200 bg-white p-6 shadow-md">
+        <h3
+          class="mb-2 font-display text-2xl leading-none tracking-wide text-neutral-900 uppercase"
+        >
+          {{ highlight.title }}
+        </h3>
+        <p class="text-sm leading-relaxed text-neutral-700">{{ highlight.text }}</p>
+      </article>
+    }
+  </div>
+  <p class="mt-6 text-sm text-neutral-600">
+    Built with Unity 6. The same project builds for Steam, iOS and Android. The menus use UI
+    Toolkit, and the eight languages use Unity Localization.
+  </p>
+</section>
+
+<section class="mx-auto max-w-6xl px-6 pt-12 pb-4">
+  <bfs-section-head
+    [bottomMargin]="24"
+    size="display-sm"
+    heading="How a run works"
+  />
+  <ol class="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+    @for (step of steps; track step.title; let stepIndex = $index) {
+      <li
+        class="rounded-xl border p-5 shadow-md"
+        [class]="step.highlighted ? 'border-amber bg-yellow' : 'border-neutral-200 bg-white'"
+      >
+        <span
+          class="flex size-10 items-center justify-center rounded-full bg-neutral-900 font-display text-xl text-white"
+          aria-hidden="true"
+          >{{ stepIndex + 1 }}</span
+        >
+        <h3
+          class="mt-4 mb-2 font-display text-2xl leading-none tracking-wide text-neutral-900 uppercase"
+        >
+          {{ step.title }}
+        </h3>
+        <p
+          class="text-sm leading-relaxed"
+          [class]="step.highlighted ? 'text-neutral-900' : 'text-neutral-700'"
+        >
+          {{ step.text }}
+        </p>
+      </li>
+    }
+  </ol>
+  <p class="mt-6 text-sm text-neutral-600">
+    A run lasts three minutes. Stars you have earned are kept, so you can go for the missing goals
+    in the next run. Practice mode has no timer.
+  </p>
+</section>
+
+<section class="mx-auto max-w-6xl px-6 pt-12 pb-4">
+  <bfs-section-head
+    [bottomMargin]="24"
+    size="display-sm"
+    heading="12 levels, 6 of them with an event"
+  />
+  <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    @for (level of levels; track level.slug) {
+      <article class="overflow-hidden rounded-xl border border-neutral-200 bg-white shadow-md">
+        <!-- eslint-disable @angular-eslint/template/prefer-ngsrc -- pre-sized static files, no image service for the directive's loader -->
+        <img
+          class="h-auto w-full"
+          [src]="'images/mini-skate/level-' + level.slug + '-800x450.webp'"
+          width="800"
+          height="450"
+          decoding="async"
+          loading="lazy"
+          alt=""
+        />
+        <!-- eslint-enable @angular-eslint/template/prefer-ngsrc -->
+        <div class="p-6">
+          <h3
+            class="mb-3 font-display text-2xl leading-none tracking-wide text-neutral-900 uppercase"
+            translate="no"
+          >
+            {{ level.name }}
+          </h3>
+          <p class="mb-2 flex flex-wrap items-center gap-2 text-sm font-bold text-neutral-900">
+            @if (level.hasEvent) {
+              <bfs-badge variant="amber">Event</bfs-badge>
+            }
+            {{ level.tagline }}
+          </p>
+          <p class="text-sm leading-relaxed text-neutral-700">{{ level.description }}</p>
+        </div>
+      </article>
+    }
+  </div>
+</section>
+
+<section class="mx-auto max-w-6xl px-6 pt-12 pb-4">
+  <bfs-section-head
+    size="display-sm"
+    heading="What is playable today"
+    subline="December 2026"
+  />
+  <ul class="grid gap-x-8 gap-y-3 md:grid-cols-2">
+    @for (status of buildStatus; track status) {
+      <li class="flex gap-3 text-base leading-relaxed text-neutral-700">
+        <span
+          class="mt-2.5 size-2 shrink-0 rounded-full bg-amber"
+          aria-hidden="true"
+        ></span>
+        {{ status }}
+      </li>
+    }
+  </ul>
+</section>
+
+<section class="mx-auto max-w-6xl px-6 pt-12 pb-4">
+  <bfs-section-head
+    [bottomMargin]="24"
+    size="display-sm"
+    heading="A look of our own"
+  />
+  <p class="max-w-[720px] text-base leading-relaxed text-pretty text-neutral-700">
+    The levels are built from Kenney’s low-poly asset kits. They look good and fit together, but
+    other games use them too. The key art by Ido Hirshberg shows the direction for the game’s own
+    style: new assets for more levels, our own skaters and props, and a fully custom look if the
+    budget allows.
+  </p>
+</section>
+
+<section class="mx-auto max-w-6xl px-6 pt-12 pb-4">
+  <bfs-section-head
+    [bottomMargin]="24"
+    size="display-sm"
+    heading="Road to release"
+  />
+  <ol class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+    @for (milestone of milestones; track milestone.date) {
+      <li
+        class="rounded-xl border border-t-4 border-neutral-200 bg-white p-6 shadow-md"
+        [class]="milestone.badge ? 'border-t-amber' : 'border-t-neutral-300'"
+      >
+        <div class="flex items-center justify-between gap-3">
+          <p class="font-display text-3xl leading-none tracking-wide text-neutral-900 uppercase">
+            {{ milestone.date }}
+          </p>
+          @if (milestone.badge; as badgeText) {
+            <bfs-badge variant="amber">{{ badgeText }}</bfs-badge>
+          }
+        </div>
+        <h3
+          class="mt-4 mb-2 font-display text-2xl leading-none tracking-wide text-neutral-900 uppercase"
+        >
+          {{ milestone.title }}
+        </h3>
+        <p class="text-sm leading-relaxed text-neutral-700">{{ milestone.text }}</p>
+      </li>
+    }
+  </ol>
+  <h3
+    class="mt-12 mb-5 font-display text-2xl leading-none tracking-wide text-neutral-900 uppercase"
+  >
+    Planned for 1.0
+  </h3>
+  <dl class="grid gap-x-8 gap-y-4 md:grid-cols-2">
+    @for (feature of plannedFeatures; track feature.term) {
+      <div>
+        <dt class="font-bold text-neutral-900">{{ feature.term }}</dt>
+        <dd class="mt-1 text-base leading-relaxed text-neutral-700">{{ feature.description }}</dd>
+      </div>
+    }
+  </dl>
+  <p class="mt-6 text-sm text-neutral-600">Under consideration: multiplayer and a level editor.</p>
+</section>
+
+<section class="mx-auto max-w-6xl px-6 pt-12 pb-4">
+  <bfs-section-head
+    [bottomMargin]="24"
+    size="display-sm"
+    heading="Team"
+  />
+  <div class="flex max-w-[720px] flex-col gap-4 text-base leading-relaxed text-neutral-700">
+    <p>
+      Manuel Rauber, founder of Boundfox Studios, does game design, programming and production.
+      Earlier games: <span translate="no">Bug-A-Ball</span> (2022) and
+      <span translate="no">Geodart</span> (2026).
+    </p>
+    <p>Ido Hirshberg, external artist, created the logo and the key art.</p>
+    <p>
+      With the Fellowship: external 3D artists, plus sound design and original music by Lukas
+      Pferrer (Sound Manufaktur).
+    </p>
+  </div>
+</section>
+
+<section class="mx-auto max-w-6xl px-6 pt-12 pb-18">
+  <bfs-section-head
+    [bottomMargin]="24"
+    size="display-sm"
+    heading="Contact"
+  />
+  <div class="rounded-xl border border-neutral-200 bg-white p-6 shadow-md">
+    <p class="mb-2 font-bold text-neutral-900">Manuel Rauber</p>
+    <bfs-arrow-link href="mailto:manuel.rauber@boundfoxstudios.com"
+      >manuel.rauber@boundfoxstudios.com</bfs-arrow-link
+    >
+  </div>
+</section>
