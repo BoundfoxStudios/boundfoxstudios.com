@@ -1,4 +1,4 @@
-import { mkdir, readdir, rm, writeFile } from 'node:fs/promises';
+import { appendFile, mkdir, readdir, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 const BROWSER_DIR = 'dist/website/browser';
@@ -21,6 +21,9 @@ const ROOT_ONLY = [
   '.well-known',
 ];
 
+// The German build renders these pages too; the root .htaccess sends their German URLs to /en/.
+const ENGLISH_ONLY_PAGES = ['robo-kitchen', 'mini-skate'];
+
 const localeDirectories = LOCALES.filter(locale => locale.subPath).map(locale =>
   join(BROWSER_DIR, locale.subPath),
 );
@@ -39,6 +42,17 @@ for (const directory of localeDirectories) {
     await rm(join(directory, entry), { recursive: true, force: true });
   }
 }
+
+for (const page of ENGLISH_ONLY_PAGES) {
+  await rm(join(BROWSER_DIR, page), { recursive: true, force: true });
+  await rm(join(BROWSER_DIR, 'images', page), { recursive: true, force: true });
+}
+
+await appendFile(
+  join(BROWSER_DIR, '.htaccess'),
+  `\nRedirectMatch 301 ^/(${ENGLISH_ONLY_PAGES.join('|')})/?$ /en/$1/\n`,
+  'utf8',
+);
 
 for (const entry of await readdir(BROWSER_DIR, { withFileTypes: true, recursive: true })) {
   if (entry.name === 'index.csr.html') {
