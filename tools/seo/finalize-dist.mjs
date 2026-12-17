@@ -22,6 +22,7 @@ const ROOT_ONLY = [
 ];
 
 // The German build renders these pages too; the root .htaccess sends their German URLs to /en/.
+// It is a 302 because German versions will follow and browsers cache a 301 for good.
 const ENGLISH_ONLY_PAGES = ['robo-kitchen', 'mini-skate'];
 
 const localeDirectories = LOCALES.filter(locale => locale.subPath).map(locale =>
@@ -50,7 +51,7 @@ for (const page of ENGLISH_ONLY_PAGES) {
 
 await appendFile(
   join(BROWSER_DIR, '.htaccess'),
-  `\nRedirectMatch 301 ^/(${ENGLISH_ONLY_PAGES.join('|')})/?$ /en/$1/\n`,
+  `\nRedirectMatch 302 ^/(${ENGLISH_ONLY_PAGES.join('|')})/?$ /en/$1/\n`,
   'utf8',
 );
 
