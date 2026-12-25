@@ -72,10 +72,10 @@ by name. The brand name is `Boundfox Studios`, one word.
 
 - The privacy policy covers boundfoxstudios.com and bugaball.com (Cloudflare in front of netcup),
   geodart.app and flugwacht.app (netcup only) in 3 a), and the apps in section 5: a) Bug-A-Ball, b)
-  Geodart, c) Flugwacht, plus d) Game Center and Google Play Spiele across the games. Section 5
-  describes the store releases, not the app repos' heads: Bug-A-Ball tag `v1.4.1` (its `main`),
-  Geodart 1.3.0, Flugwacht's `main`. A new recipient, SDK or consent change in any of them is a
-  privacy policy change and moves `PRIVACY_LAST_UPDATED`.
+  Geodart, c) Flugwacht, plus d) Game Center and Google Play Spiele and e) the online multiplayer
+  over Steam across the games. Section 5 describes the store releases, not the app repos' heads:
+  Bug-A-Ball tag `v1.4.1` (its `main`), Geodart 1.3.0, Flugwacht's `main`. A new recipient, SDK or
+  consent change in any of them is a privacy policy change and moves `PRIVACY_LAST_UPDATED`.
 - Every processing names its legal basis where it is described, and section 8 repeats all of them
   as an overview list; section 10 holds the retention criteria and the objection cookie's lifetime.
   Adding a processing means updating both. Cross references are plain numbers ("Abschnitt 7" =
@@ -120,10 +120,28 @@ by name. The brand name is `Boundfox Studios`, one word.
   same reason.
 - Unity and Apple are not certified under the EU-US Data Privacy Framework (Unity checked on
   2026-10-21, Apple on 2026-11-06), so 4 e), 5 a) and 5 d) name the Standard Contractual Clauses.
-  Microsoft is certified (checked on 2026-11-22), which 5 a) and 5 b) rely on. Re-check the DPF list
-  before changing that. 5 b) deliberately does not copy 5 a)'s PlayFab transfer wording: it names
-  France Central first and DPF/SCC only for processing outside the EEA in individual cases, with the
-  SCC as part of our contract with Microsoft (Manu's decision of 2026-11-22).
+  Microsoft is certified (checked on 2026-11-22), which 5 a) and 5 b) rely on. Valve is certified
+  (checked on 2026-12-25), which 5 e) relies on. Re-check the DPF list before changing that. 5 b)
+  deliberately does not copy 5 a)'s PlayFab transfer wording: it names France Central first and
+  DPF/SCC only for processing outside the EEA in individual cases, with the SCC as part of our
+  contract with Microsoft (Manu's decision of 2026-11-22).
+- 5 e) covers the Steam multiplayer of every game without naming one (Manu's decision of
+  2026-12-25), so a new game needs no policy change as long as all of this holds: a player hosts and
+  we run no server; the join entry in the Steam status is set only for the host and cleared when the
+  session ends, and a Steam lobby is left then; no transport option overrides Steam's IP sharing
+  setting; no text or voice chat and no profile pictures; no SteamIDs, profile names or start
+  arguments in the log, which rules out the NetworkManager LogLevel Developer in release builds;
+  guests' data is stored nowhere but in the host's savegame (SteamID, character name, progress).
+  Steam achievements, statistics and leaderboards, Unity Cloud Save, chat, analytics, ads and any
+  other SDK still need one.
+- 5 e) rests on lit. b for what fellow players see and for the connection, and on lit. f for the
+  join entry and the possible sharing of the IP address: Manu's decision of 2026-12-25. Its "können
+  wir gemeinsam mit Valve verantwortlich sein" is hedged like the Unity sentence, for the same
+  reason.
+- Unity Diagnostics in games other than Bug-A-Ball is not in the policy yet, so no such game may
+  ship with it before a section for it exists; drop this sentence once it does. The service has no
+  consent per player: the UnityConsent API does not cover it, and it is switched per build only
+  (Unity's docs, checked on 2026-12-25).
 - Geodart shows ads after consent, so its copy says "auch offline spielbar", never
   "komplett offline".
 
