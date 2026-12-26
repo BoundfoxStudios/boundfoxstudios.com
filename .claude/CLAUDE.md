@@ -149,11 +149,23 @@ by name. The brand name is `Boundfox Studios`, one word.
   fixing. Its log holds no SteamIDs, profile names, player ids or names from Game Center or Google
   Play Spiele (5 d) promises that none of this reaches Unity), data about other players or names the
   player enters: Unity exempts log content from its retention and from access and deletion requests.
-  A released game without Unity Diagnostics must be named as an exception like Geodart.
-- In the Unity dashboard "Additional Recommended Data" (Collection Settings) and all additional
-  Usage Settings stay off; a change there reaches published games without a new build. The legacy
-  Cloud Diagnostics stays off in every game but Bug-A-Ball. Unity deletes or exports a single
-  player's data only by installation ID, so a game should show it.
+  Every Unity game gets linked to Unity Cloud sooner or later (Manu, 2026-12-26), so Geodart, a
+  Flutter app, stays the only exception; a release that is not linked yet only sends less than 5 f)
+  says.
+- "Additional Recommended Data" (Collection Settings in the Unity dashboard) is on for every game,
+  because we want as much crash context as possible: Manu's decision of 2026-12-26. Unity leaves it
+  off until it is set explicitly, so switch it on when linking a new game. 5 f) discloses it on the
+  same legal bases as the rest. Unity publishes no field list and says it can include data that
+  Analytics needs, so 5 f) says that too and limits our use to stability and bug fixing. Do not use
+  it for player analysis. The UnityConsent signal AnalyticsIntent may limit this part, not the crash
+  reports; Bug-A-Ball sets it from its dialog, as 5 a) says.
+- 5 f) does not cover the Usage Settings "Customer facing features and functionality", "Modeling
+  contributions aggregated insights" and "Recommendations for your business" or "Additional Access"
+  for Unity Ads. None of them adds crash data, and all but the recommendations make Unity an
+  independent controller, so turning one on is a privacy policy change. "Technical support" fits
+  5 f). Dashboard changes reach published games without a new build. The legacy Cloud Diagnostics
+  stays off in every game but Bug-A-Ball. Unity deletes or exports a single player's data only by
+  installation ID, so every new game shows it to the player.
 - Geodart shows ads after consent, so its copy says "auch offline spielbar", never
   "komplett offline".
 

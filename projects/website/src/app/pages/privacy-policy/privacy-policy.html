@@ -636,9 +636,10 @@
   </h3>
   <p class="m-0 text-base leading-relaxed">
     Bug-A-Ball zeigt keine Werbung und enthält keine Software von Werbediensten. Der Schalter
-    „Advertising“ im Einwilligungsdialog des Spiels hat deshalb keine Wirkung. Spielstand und
-    Einstellungen speichert das Spiel auf Ihrem Gerät; das ist für das Spiel unbedingt erforderlich
-    (§ 25 Abs. 2 Nr. 2 TDDDG). Außerdem übermittelt es Daten an die folgenden Empfänger.
+    „Advertising“ im Einwilligungsdialog des Spiels schaltet deshalb keine Werbung ein oder aus.
+    Spielstand und Einstellungen speichert das Spiel auf Ihrem Gerät; das ist für das Spiel
+    unbedingt erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG). Außerdem übermittelt es Daten an die folgenden
+    Empfänger.
   </p>
   <p class="mt-4 text-base leading-relaxed">
     <strong>Spielerkonto, Bestenlisten und Online-Spielstand:</strong> Bei jedem Start meldet sich
@@ -748,14 +749,17 @@
     Android) nicht mehr reagiert, dazu technische Leistungsdaten und Angaben zu Ihren
     Spielsitzungen. Die Berichte enthalten Angaben zu Gerät und Betriebssystem, eine Kennung der
     Installation und Ihre IP-Adresse. Welche Daten Unity Diagnostics im Einzelnen erhält, steht in
-    Abschnitt 5 f). Unity verarbeitet sie in unserem Auftrag (Art. 28 DSGVO). Nach eigenen Angaben
-    nutzt Unity die Daten außerdem, um seine Produkte zu verbessern; soweit Unity damit eigene
-    Zwecke verfolgt, ist Unity dafür eigenständig verantwortlich. Rechtsgrundlage für die
-    Übermittlung ist Art. 6 Abs. 1 lit. f DSGVO. Unser berechtigtes Interesse liegt darin, Abstürze
-    und Fehler im Spiel zu erkennen und zu beheben. Den dafür nötigen Zugriff auf Ihr Gerät stützen
-    wir aus den in Abschnitt 5 f) genannten Gründen auf § 25 Abs. 2 Nr. 2 TDDDG. Berichte aus Unity
-    Cloud Diagnostics speichert Unity bis zu 90 Tage; für Daten aus Unity Diagnostics gelten die
-    Angaben in Abschnitt 5 f).
+    Abschnitt 5 f). Ihre Auswahl im Einwilligungsdialog gibt das Spiel auch an Unity weiter; auf die
+    Absturz- und Fehlerberichte wirkt sie sich nicht aus. Lehnen Sie die Spielanalyse ab,
+    unterdrückt Unity nach eigenen Angaben aber Kennungen, die nur der Analyse dienen, und kann die
+    Erhebung von Nutzungsdaten einschränken. Unity verarbeitet alle diese Daten in unserem Auftrag
+    (Art. 28 DSGVO). Nach eigenen Angaben nutzt Unity die Daten außerdem, um seine Produkte zu
+    verbessern; soweit Unity damit eigene Zwecke verfolgt, ist Unity dafür eigenständig
+    verantwortlich. Rechtsgrundlage für die Übermittlung ist Art. 6 Abs. 1 lit. f DSGVO. Unser
+    berechtigtes Interesse liegt darin, Abstürze und Fehler im Spiel zu erkennen und zu beheben. Den
+    dafür nötigen Zugriff auf Ihr Gerät stützen wir aus den in Abschnitt 5 f) genannten Gründen auf
+    § 25 Abs. 2 Nr. 2 TDDDG. Berichte aus Unity Cloud Diagnostics speichert Unity bis zu 90 Tage;
+    für Daten aus Unity Diagnostics gelten die Angaben in Abschnitt 5 f).
   </p>
   <p class="mt-4 text-base leading-relaxed">
     Unity verarbeitet die Daten aus Spielanalyse und Fehlerberichten auch außerhalb des Europäischen
@@ -785,9 +789,9 @@
     enthalten Ihren Spielernamen nicht, wohl aber eine Kennung Ihres Geräts, die in der Regel auch
     Ihr Spielerkonto bei PlayFab enthält. Bitten Sie uns um Auskunft oder Löschung, beziehen wir
     deshalb auch die Daten ein, die Unity zu dieser Kennung gespeichert hat. Technische Daten,
-    Absturz- und Fehlerberichte enthalten dagegen nur die Kennung der Installation. Können wir diese
-    über die Daten aus der Spielanalyse ermitteln, beziehen wir auch die Berichte ein; sonst gilt
-    dafür Abschnitt 5 f).
+    Absturz- und Fehlerberichte finden wir dagegen nur über die Kennung der Installation. Können wir
+    diese über die Daten aus der Spielanalyse ermitteln, beziehen wir auch die Berichte ein; sonst
+    gilt dafür Abschnitt 5 f).
   </p>
   <h3
     class="mt-6 mb-2 font-display text-lg leading-none font-normal tracking-wide text-neutral-900"
@@ -1287,12 +1291,25 @@
       und Betriebssystem, sowie die Version des Spiels
     </li>
     <li>
+      zusätzliche Daten, die der Dienst nicht zwingend benötigt, die Unity aber unter anderem für
+      eine genauere Fehlersuche empfiehlt, z. B. weitere Angaben zu Ihren Spielsitzungen, zu
+      experimentellen Einstellungen und zu Abläufen in der Unity Engine, mit der das Spiel gebaut
+      ist
+    </li>
+    <li>
       wenn das Spiel abstürzt, darin ein Fehler auftritt, auch ohne dass Sie ihn bemerken, oder es
       unter Android nicht mehr reagiert, einen Bericht mit der betroffenen Stelle im Programm, dem
       gerade geladenen Teil des Spiels, vorangegangenen technischen Ereignissen und den letzten
       Einträgen aus dem technischen Protokoll des Spiels
     </li>
   </ul>
+  <p class="mt-4 text-base leading-relaxed">
+    Die Erhebung der zusätzlichen Daten haben wir eingeschaltet, um die Ursachen von Abstürzen und
+    Fehlern genauer eingrenzen zu können. Eine vollständige Liste dieser Daten veröffentlicht Unity
+    nicht. Nach Angaben von Unity können darunter auch Daten sein, die der Dienst Unity Analytics
+    benötigt, etwa Angaben dazu, wie das Spiel genutzt wird. Auch sie verwenden wir nur, um
+    Abstürze, Fehler und Leistungsprobleme zu erkennen und zu beheben.
+  </p>
   <p class="mt-4 text-base leading-relaxed">
     Technisch bedingt erhält Unity dabei auch Ihre IP-Adresse. Ihren Steam-Profilnamen, Ihre SteamID
     oder Daten Ihrer Mitspieler nehmen die Spiele nicht in die Berichte auf. In einer Fehlermeldung
@@ -1344,12 +1361,14 @@
     löschen Sie es bitte von Ihrem Gerät.
   </p>
   <p class="mt-4 text-base leading-relaxed">
-    Ihre Rechte aus Abschnitt 7 können Sie uns gegenüber geltend machen (Abschnitt 2). Unity ordnet
-    die Daten nur der Kennung der Installation zu, nicht Ihrem Namen oder Ihrem Steam-Konto. Deshalb
-    können wir sie in der Regel keiner Person zuordnen (Art. 11 DSGVO). Zeigt Ihnen das Spiel diese
-    Kennung an, nennen Sie sie uns bitte; dann können wir die Daten, die Unity zu dieser Kennung
-    gespeichert hat, bei Unity abfragen oder löschen lassen. Die Einträge aus dem technischen
-    Protokoll bezieht Unity dabei nach eigenen Angaben nicht ein.
+    Ihre Rechte aus Abschnitt 7 können Sie uns gegenüber geltend machen (Abschnitt 2). Als
+    personenbezogene Angabe nennt Unity nur die Kennung der Installation; ob zu den zusätzlichen
+    Daten weitere Kennungen gehören, gibt Unity nicht an. Mit Ihrem Namen oder Ihrem Steam-Konto
+    verknüpfen die Spiele die Daten nicht. Deshalb können wir sie in der Regel keiner Person
+    zuordnen (Art. 11 DSGVO). Zeigt Ihnen das Spiel diese Kennung an, nennen Sie sie uns bitte; dann
+    können wir die Daten, die Unity zu dieser Kennung gespeichert hat, bei Unity abfragen oder
+    löschen lassen. Die Einträge aus dem technischen Protokoll bezieht Unity dabei nach eigenen
+    Angaben nicht ein.
   </p>
   <h2
     class="mt-8 mb-3 font-display text-2xl leading-none font-normal tracking-wide text-neutral-900"
