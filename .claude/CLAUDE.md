@@ -207,8 +207,9 @@ by name. The brand name is `Boundfox Studios`, one word.
   consent.
 - Before a game takes over a platform name, check the platform's terms. Apple's Developer Program
   License Agreement, Attachment 3, 1.3 (read on 2026-12-31), rules out hosting Game Center
-  information at a third-party service and asks for express consent to a transfer. Game Center's
-  displayName can be a real name, alias is the chosen one.
+  information at a third-party service and asks for express consent to a transfer. 5 g) names Game
+  Center all the same: Manu's decision of 2026-12-31, made knowing this. Game Center's displayName
+  can be a real name, alias is the chosen one.
 - What Unity's packages send for 5 g) was read from the source of the versions in use on 2026-12-30.
   Check again when a game uses other versions of Authentication, Leaderboards, Cloud Code or Core.
   The installation id at Cloud Code is usually, not always, the one of Unity Diagnostics, so 5 f)
