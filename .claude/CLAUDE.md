@@ -73,10 +73,10 @@ by name. The brand name is `Boundfox Studios`, one word.
 - The privacy policy covers boundfoxstudios.com and bugaball.com (Cloudflare in front of netcup),
   geodart.app and flugwacht.app (netcup only) in 3 a), and the apps in section 5: a) Bug-A-Ball, b)
   Geodart, c) Flugwacht, plus d) Game Center and Google Play Spiele, e) the online multiplayer over
-  Steam and f) Unity Diagnostics across the games. Section 5 describes the store releases, not the
-  app repos' heads: Bug-A-Ball tag `v1.4.1` (its `main`), Geodart 1.3.0, Flugwacht's `main`. A new
-  recipient, SDK or consent change in any of them is a privacy policy change and moves
-  `PRIVACY_LAST_UPDATED`.
+  Steam, f) Unity Diagnostics and g) the worldwide leaderboards over Unity across the games. Section
+  5 describes the store releases, not the app repos' heads: Bug-A-Ball tag `v1.4.1` (its `main`),
+  Geodart 1.3.0, Flugwacht's `main`. A new recipient, SDK or consent change in any of them is a
+  privacy policy change and moves `PRIVACY_LAST_UPDATED`.
 - Every processing names its legal basis where it is described, and section 8 repeats all of them
   as an overview list; section 10 holds the retention criteria and the objection cookie's lifetime.
   Adding a processing means updating both. Cross references are plain numbers ("Abschnitt 7" =
@@ -114,13 +114,13 @@ by name. The brand name is `Boundfox Studios`, one word.
 - 5 d) rests on Art. 6 Abs. 1 lit. f DSGVO and § 25 Abs. 2 Nr. 2 TDDDG although the sign-in runs at
   every start without a player action. That is arguable under the DSK's strict reading of
   "ausdrücklich gewünscht", and it is also Manu's decision. The passage promises that we store no
-  player id, run no server for it and forward nothing to Unity or Matomo, so a game that breaks this
-  (Geodart #194 plans a backend with identity signatures) is a privacy policy change.
-  `api.geodart.app` receives nothing from the game services, which keeps the no-server promise true.
-  5 d)'s "können ... gemeinsam ... verantwortlich sein" is hedged like the Unity sentence, for the
-  same reason.
+  player id, run no server for it and forward nothing to Unity or Matomo except the display name for
+  5 g), so a game that breaks this (Geodart #194 plans a backend with identity signatures) is a
+  privacy policy change. `api.geodart.app` receives nothing from the game services, which keeps the
+  no-server promise true. 5 d)'s "können ... gemeinsam ... verantwortlich sein" is hedged like the
+  Unity sentence, for the same reason.
 - Unity and Apple are not certified under the EU-US Data Privacy Framework (Unity checked on
-  2026-10-21, Apple on 2026-11-06), so 4 e), 5 a), 5 d) and 5 f) name the Standard Contractual
+  2026-12-31, Apple on 2026-11-06), so 4 e), 5 a), 5 d), 5 f) and 5 g) name the Standard Contractual
   Clauses. Microsoft is certified (checked on 2026-11-22), which 5 a) and 5 b) rely on. Valve is
   certified (checked on 2026-12-25), which 5 e) relies on. Re-check the DPF list before changing
   that. 5 b) deliberately does not copy 5 a)'s PlayFab transfer wording: it names France Central
@@ -134,7 +134,9 @@ by name. The brand name is `Boundfox Studios`, one word.
   5 f)), profile names or start arguments in the log, which rules out the NetworkManager LogLevel
   Developer in release builds; guests' data is stored nowhere but in the host's savegame (SteamID,
   character name, progress). Steam achievements, statistics and leaderboards, Unity Cloud Save,
-  chat, analytics, ads and any other SDK still need one.
+  chat, analytics, ads and any other SDK still need one, except what 5 g) covers. Online rounds may
+  count for the leaderboards of 5 g) only with the player's own result: 5 e) and section 10 promise
+  that nothing else from the multiplayer reaches us.
 - 5 e) rests on lit. b for what fellow players see and for the connection, and on lit. f for the
   join entry and the possible sharing of the IP address: Manu's decision of 2026-12-25. Its "können
   wir gemeinsam mit Valve verantwortlich sein" is hedged like the Unity sentence, for the same
@@ -147,10 +149,12 @@ by name. The brand name is `Boundfox Studios`, one word.
 - 5 f) holds for a new game as long as it sets no user id and no personal metadata for the reports,
   offers no consent or switch for the service, and we use the data only for stability and bug
   fixing. Its log holds no SteamIDs, profile names, player ids or names from Game Center or Google
-  Play Spiele (5 d) promises that none of this reaches Unity), data about other players or names the
-  player enters: Unity exempts log content from its retention and from access and deletion requests.
-  The one exception is a file path with the SteamID as a folder name, which 5 f) discloses (Manu's
-  decision of 2026-12-31). Every Unity game gets linked to Unity Cloud sooner or later (Manu,
+  Play Spiele (5 d) promises that none of this reaches Unity except the display name for 5 g), which
+  stays out of the log), data about other players or names the player enters: Unity exempts log
+  content from its retention and from access and deletion requests. The two exceptions, both
+  disclosed in 5 f), are a file path with the SteamID as a folder name and the random player id of
+  the leaderboards in 5 g): Manu's decision of 2026-12-31, made knowing that Unity advises against
+  personal data in logs. Every Unity game gets linked to Unity Cloud sooner or later (Manu,
   2026-12-26), so Geodart, a Flutter app, stays the only exception; a release that is not linked yet
   only sends less than 5 f) says.
 - "Additional Recommended Data" (Collection Settings in the Unity dashboard) is on for every game,
@@ -167,6 +171,51 @@ by name. The brand name is `Boundfox Studios`, one word.
   5 f). Dashboard changes reach published games without a new build. The legacy Cloud Diagnostics
   stays off in every game but Bug-A-Ball. Unity deletes or exports a single player's data only by
   installation ID, so every new game shows it to the player.
+- 5 g) covers the worldwide leaderboards over Unity Authentication, Leaderboards and Cloud Code in
+  every game without naming one, and leaves boards over other services to 5 a), 5 b) and 5 d):
+  Manu's decision of 2026-12-31. A new game needs no policy change as long as all of this holds: it
+  asks before Unity's services start, names the values that become public and sends nothing without
+  a yes; the name is rolled from fixed word lists or is the player's own display name from Game
+  Center, Google Play Spiele or Steam, never typed; a platform name is shown in the question and
+  goes out only after the yes, without platform id, picture or friends list; the registration is
+  anonymous, belongs to one installation and is not linked to a platform account; the settings offer
+  a switch and a deletion that also works while switched off and removes all entries, overwrites the
+  name and then deletes the registration, in this order; the deletion also switches taking part off;
+  while switched off only the sign-in at the start, a changed name and the deletion are sent; about
+  a counted round only the player's own result, the level or mode and the game version are sent;
+  entries carry no metadata; only players who take part see the boards, and the game neither shows
+  nor stores the player ids of others; no results go over the push connection of Cloud Code; the
+  server log covers only refused or unusual results and exceeded request limits, never the name;
+  nobody is blocked automatically and no prizes depend on the boards (section 12); nothing of it
+  goes to the Steam Cloud; boards are never reset with an archive, which Unity keeps indefinitely;
+  the Targeting option of Authentication and an Analytics user id stay unset. Typed names, linked
+  platform accounts and any other Unity service still need a policy change.
+- 5 g) rests on lit. b for taking part and on lit. f for checks, log, blocks, the by-products of
+  Unity's software and the sign-in at every start while taking part is switched off: Manu's decision
+  of 2026-12-31. That sign-in exists because Unity delivers its Digital Services Act notices only
+  with a sign-in, and it is weaker than the one in 5 d), because the player switched the function
+  off. A game that does not show these notices must not sign in then. Do not write "Einwilligung" in
+  5 g).
+- 5 g) keeps entries as long as a game offers the boards, without an inactivity limit (Manu's
+  decision of 2026-12-31). Promise a limit only when a job enforces it in every game. When a game
+  ends its boards, delete entries and registrations and overwrite the names. Deletion by mail
+  follows the order of the game; the name can be overwritten through Unity's Player Names API with a
+  service account (docs read on 2026-12-31, not tried yet). A ticket to Unity never contains the
+  player's mail address, because 3 b) promises that.
+- 5 g) names no age, so it fits every store rating (Manu's decision of 2026-12-31). A game directed
+  at children must not use these leaderboards: Unity excludes such games without verified parental
+  consent.
+- Before a game takes over a platform name, check the platform's terms. Apple's Developer Program
+  License Agreement, Attachment 3, 1.3 (read on 2026-12-31), rules out hosting Game Center
+  information at a third-party service and asks for express consent to a transfer. Game Center's
+  displayName can be a real name, alias is the chosen one.
+- What Unity's packages send for 5 g) was read from the source of the versions in use on 2026-12-30.
+  Check again when a game uses other versions of Authentication, Leaderboards, Cloud Code or Core.
+  The installation id at Cloud Code is usually, not always, the one of Unity Diagnostics, so 5 f)
+  and 5 g) say "in der Regel". The countries in 5 g) follow Unity's sub-processor page (read on
+  2026-12-31).
+- The id `leaderboard-data-deletion` in 5 g) is meant for the store forms. Never rename or remove
+  it; nothing tests it.
 - Geodart shows ads after consent, so its copy says "auch offline spielbar", never
   "komplett offline".
 
