@@ -130,11 +130,11 @@ by name. The brand name is `Boundfox Studios`, one word.
   2026-12-25), so a new game needs no policy change as long as all of this holds: a player hosts and
   we run no server; the join entry in the Steam status is set only for the host and cleared when the
   session ends, and a Steam lobby is left then; no transport option overrides Steam's IP sharing
-  setting; no text or voice chat and no profile pictures; no SteamIDs, profile names or start
-  arguments in the log, which rules out the NetworkManager LogLevel Developer in release builds;
-  guests' data is stored nowhere but in the host's savegame (SteamID, character name, progress).
-  Steam achievements, statistics and leaderboards, Unity Cloud Save, chat, analytics, ads and any
-  other SDK still need one.
+  setting; no text or voice chat and no profile pictures; no SteamIDs (except in file paths, see
+  5 f)), profile names or start arguments in the log, which rules out the NetworkManager LogLevel
+  Developer in release builds; guests' data is stored nowhere but in the host's savegame (SteamID,
+  character name, progress). Steam achievements, statistics and leaderboards, Unity Cloud Save,
+  chat, analytics, ads and any other SDK still need one.
 - 5 e) rests on lit. b for what fellow players see and for the connection, and on lit. f for the
   join entry and the possible sharing of the IP address: Manu's decision of 2026-12-25. Its "können
   wir gemeinsam mit Valve verantwortlich sein" is hedged like the Unity sentence, for the same
@@ -149,9 +149,10 @@ by name. The brand name is `Boundfox Studios`, one word.
   fixing. Its log holds no SteamIDs, profile names, player ids or names from Game Center or Google
   Play Spiele (5 d) promises that none of this reaches Unity), data about other players or names the
   player enters: Unity exempts log content from its retention and from access and deletion requests.
-  Every Unity game gets linked to Unity Cloud sooner or later (Manu, 2026-12-26), so Geodart, a
-  Flutter app, stays the only exception; a release that is not linked yet only sends less than 5 f)
-  says.
+  The one exception is a file path with the SteamID as a folder name, which 5 f) discloses (Manu's
+  decision of 2026-12-31). Every Unity game gets linked to Unity Cloud sooner or later (Manu,
+  2026-12-26), so Geodart, a Flutter app, stays the only exception; a release that is not linked yet
+  only sends less than 5 f) says.
 - "Additional Recommended Data" (Collection Settings in the Unity dashboard) is on for every game,
   because we want as much crash context as possible: Manu's decision of 2026-12-26. Unity leaves it
   off until it is set explicitly, so switch it on when linking a new game. 5 f) discloses it on the
